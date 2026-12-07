@@ -1710,25 +1710,22 @@ namespace DocGOST
                 }
                 else if (isReadingTextVariables == true)
                 {
-                    if (prjStr.Replace(" ", String.Empty) == "}") isReadingTextVariables = false;
-                    else
+                    string trimmedLine = prjStr.Trim();
+                    if (trimmedLine == "}") isReadingTextVariables = false;
+                    else if (trimmedLine.Contains(": "))
                     {
-                        prjStr = prjStr.Replace("\",", String.Empty);
-                        prjStr = prjStr.Replace("\"", String.Empty);
+                        prjStr = prjStr.Replace("\",", String.Empty).Replace("\"", String.Empty);
                         string[] paramPrjStrArray = prjStr.Split(new string[] { ": " }, StringSplitOptions.None);
-                        int variantNumber = 0;
-                        //if (paramPrjStrArray.Length > 1) variantNumber = currentVariant;
+                        if (paramPrjStrArray.Length >= 2)
+                        {
+                            int variantNumber = 0;
+                            string[] nameValue = new string[2];
+                            nameValue[0] = paramPrjStrArray[0].Trim();
+                            nameValue[1] = paramPrjStrArray[1].Trim();
 
-
-                        string[] nameValue = new string[2];
-
-                        nameValue[0] = paramPrjStrArray[0].Trim();
-                        nameValue[1] = paramPrjStrArray[1].Trim();
-
-                        while (prjParamsVariantList.Count <= variantNumber) prjParamsVariantList.Add(new List<string[]>());
-
-
-                        prjParamsVariantList[variantNumber].Add(nameValue);
+                            while (prjParamsVariantList.Count <= variantNumber) prjParamsVariantList.Add(new List<string[]>());
+                            prjParamsVariantList[variantNumber].Add(nameValue);
+                        }
                     }
                 }
             }
@@ -1808,18 +1805,20 @@ namespace DocGOST
                         if (schStr.Trim().Length > 11)
                             if (schStr.Trim().Substring(0, 11).ToLower() == "(property \"")
                             {
-                                ComponentProperties prop = new ComponentProperties();
-                                schStr = schStr.Trim().Substring(11);
-
-                                prop.Name = schStr.Split(new string[] { "\" \"" }, StringSplitOptions.None)[0];
-                                prop.Text = schStr.Split(new string[] { "\" \"" }, StringSplitOptions.None)[1].Trim(new char[] { '"' });
-                                if (prop.Text.Length >= 1)
-                                    if ((prop.Name == "Reference") & (prop.Text.Substring(0, 1) == "#")) isNoBom = true; // для символов Земли и питания     
-                                if (isNoBom == false)
+                                string propLine = schStr.Trim().Substring(11);
+                                string[] propParts = propLine.Split(new string[] { "\" \"" }, StringSplitOptions.None);
+                                if (propParts.Length >= 2)
                                 {
-                                    componentPropList.Add(prop);
+                                    ComponentProperties prop = new ComponentProperties();
+                                    prop.Name = propParts[0];
+                                    prop.Text = propParts[1].Trim(new char[] { '"' });
+                                    if (prop.Text.Length >= 1)
+                                        if ((prop.Name == "Reference") & (prop.Text.Substring(0, 1) == "#")) isNoBom = true;
+                                    if (isNoBom == false)
+                                    {
+                                        componentPropList.Add(prop);
+                                    }
                                 }
-
                             }
 
                         if ((schStr.Trim() == "(symbol") | (schStr.Trim() == "(sheet_instances") | (schStr == "(kicad_sch")) //Считаем, что описание каждого компонента заканчивается этой фразой
@@ -3284,59 +3283,59 @@ namespace DocGOST
                 specSection = (int)Global.SpSections.Documentation;
             }
             else
-            if (b.Tag as string == "Комплексы")
-            {
-                //Определяем номер добавляемой строки
-                strNum = GetSpecNextNumInSection(Global.SpSections.Compleksi);
-                specSection = (int)Global.SpSections.Compleksi;
-            }
-            else
-            if (b.Tag as string == "Сборочные единицы")
-            {
-                //Определяем номер добавляемой строки
-                strNum = GetSpecNextNumInSection(Global.SpSections.SborEd);
-                specSection = (int)Global.SpSections.SborEd;
-            }
-            else
-            if (b.Tag as string == "Детали")
-            {
-                //Определяем номер добавляемой строки
-                strNum = GetSpecNextNumInSection(Global.SpSections.Details);
-                specSection = (int)Global.SpSections.Details;
-            }
-            else
-            if (b.Tag as string == "Стандартные изделия")
-            {
-                //Определяем номер добавляемой строки
-                strNum = GetSpecNextNumInSection(Global.SpSections.Standard);
-                specSection = (int)Global.SpSections.Standard;
-            }
-            else
-            if (b.Tag as string == "Прочие изделия")
-            {
-                //Определяем номер добавляемой строки
-                strNum = GetSpecNextNumInSection(Global.SpSections.Other);
-                specSection = (int)Global.SpSections.Other;
-            }
-            else
-            if (b.Tag as string == "Материалы")
-            {
-                //Определяем номер добавляемой строки
-                strNum = GetSpecNextNumInSection(Global.SpSections.Materials);
-                specSection = (int)Global.SpSections.Materials;
-            }
-            else
-            if (b.Tag as string == "Комплекты")
-            {
-                //Определяем номер добавляемой строки
-                strNum = GetSpecNextNumInSection(Global.SpSections.Compleсts);
-                specSection = (int)Global.SpSections.Compleсts;
-            }
-            else
-            {
-                strNum = id.getStrNum((b.CommandParameter as SpecificationItem).id);
-                specSection = (b.CommandParameter as SpecificationItem).spSection;
-            }
+                if (b.Tag as string == "Комплексы")
+                {
+                    //Определяем номер добавляемой строки
+                    strNum = GetSpecNextNumInSection(Global.SpSections.Compleksi);
+                    specSection = (int)Global.SpSections.Compleksi;
+                }
+                else
+                    if (b.Tag as string == "Сборочные единицы")
+                    {
+                        //Определяем номер добавляемой строки
+                        strNum = GetSpecNextNumInSection(Global.SpSections.SborEd);
+                        specSection = (int)Global.SpSections.SborEd;
+                    }
+                    else
+                        if (b.Tag as string == "Детали")
+                        {
+                            //Определяем номер добавляемой строки
+                            strNum = GetSpecNextNumInSection(Global.SpSections.Details);
+                            specSection = (int)Global.SpSections.Details;
+                        }
+                        else
+                            if (b.Tag as string == "Стандартные изделия")
+                            {
+                                //Определяем номер добавляемой строки
+                                strNum = GetSpecNextNumInSection(Global.SpSections.Standard);
+                                specSection = (int)Global.SpSections.Standard;
+                            }
+                            else
+                                if (b.Tag as string == "Прочие изделия")
+                                {
+                                    //Определяем номер добавляемой строки
+                                    strNum = GetSpecNextNumInSection(Global.SpSections.Other);
+                                    specSection = (int)Global.SpSections.Other;
+                                }
+                                else
+                                    if (b.Tag as string == "Материалы")
+                                    {
+                                        //Определяем номер добавляемой строки
+                                        strNum = GetSpecNextNumInSection(Global.SpSections.Materials);
+                                        specSection = (int)Global.SpSections.Materials;
+                                    }
+                                    else
+                                        if (b.Tag as string == "Комплекты")
+                                        {
+                                            //Определяем номер добавляемой строки
+                                            strNum = GetSpecNextNumInSection(Global.SpSections.Compleсts);
+                                            specSection = (int)Global.SpSections.Compleсts;
+                                        }
+                                        else
+                                        {
+                                            strNum = id.getStrNum((b.CommandParameter as SpecificationItem).id);
+                                            specSection = (b.CommandParameter as SpecificationItem).spSection;
+                                        }
 
             int length = project.GetSpecLength(specTempSave.GetCurrent());
             List<SpecificationItem> specList = new List<SpecificationItem>();
@@ -3601,59 +3600,59 @@ namespace DocGOST
                 pcbSpecSection = (int)Global.SpSections.Documentation;
             }
             else
-            if (b.Tag as string == "Комплексы")
-            {
-                //Определяем номер добавляемой строки
-                strNum = GetPcbSpecNextNumInSection(Global.SpSections.Compleksi);
-                pcbSpecSection = (int)Global.SpSections.Compleksi;
-            }
-            else
-            if (b.Tag as string == "Сборочные единицы")
-            {
-                //Определяем номер добавляемой строки
-                strNum = GetPcbSpecNextNumInSection(Global.SpSections.SborEd);
-                pcbSpecSection = (int)Global.SpSections.SborEd;
-            }
-            else
-            if (b.Tag as string == "Детали")
-            {
-                //Определяем номер добавляемой строки
-                strNum = GetPcbSpecNextNumInSection(Global.SpSections.Details);
-                pcbSpecSection = (int)Global.SpSections.Details;
-            }
-            else
-            if (b.Tag as string == "Стандартные изделия")
-            {
-                //Определяем номер добавляемой строки
-                strNum = GetPcbSpecNextNumInSection(Global.SpSections.Standard);
-                pcbSpecSection = (int)Global.SpSections.Standard;
-            }
-            else
-            if (b.Tag as string == "Прочие изделия")
-            {
-                //Определяем номер добавляемой строки
-                strNum = GetPcbSpecNextNumInSection(Global.SpSections.Other);
-                pcbSpecSection = (int)Global.SpSections.Other;
-            }
-            else
-            if (b.Tag as string == "Материалы")
-            {
-                //Определяем номер добавляемой строки
-                strNum = GetPcbSpecNextNumInSection(Global.SpSections.Materials);
-                pcbSpecSection = (int)Global.SpSections.Materials;
-            }
-            else
-            if (b.Tag as string == "Комплекты")
-            {
-                //Определяем номер добавляемой строки
-                strNum = GetPcbSpecNextNumInSection(Global.SpSections.Compleсts);
-                pcbSpecSection = (int)Global.SpSections.Compleсts;
-            }
-            else
-            {
-                strNum = id.getStrNum((b.CommandParameter as PcbSpecificationItem).id);
-                pcbSpecSection = (b.CommandParameter as PcbSpecificationItem).spSection;
-            }
+                if (b.Tag as string == "Комплексы")
+                {
+                    //Определяем номер добавляемой строки
+                    strNum = GetPcbSpecNextNumInSection(Global.SpSections.Compleksi);
+                    pcbSpecSection = (int)Global.SpSections.Compleksi;
+                }
+                else
+                    if (b.Tag as string == "Сборочные единицы")
+                    {
+                        //Определяем номер добавляемой строки
+                        strNum = GetPcbSpecNextNumInSection(Global.SpSections.SborEd);
+                        pcbSpecSection = (int)Global.SpSections.SborEd;
+                    }
+                    else
+                        if (b.Tag as string == "Детали")
+                        {
+                            //Определяем номер добавляемой строки
+                            strNum = GetPcbSpecNextNumInSection(Global.SpSections.Details);
+                            pcbSpecSection = (int)Global.SpSections.Details;
+                        }
+                        else
+                            if (b.Tag as string == "Стандартные изделия")
+                            {
+                                //Определяем номер добавляемой строки
+                                strNum = GetPcbSpecNextNumInSection(Global.SpSections.Standard);
+                                pcbSpecSection = (int)Global.SpSections.Standard;
+                            }
+                            else
+                                if (b.Tag as string == "Прочие изделия")
+                                {
+                                    //Определяем номер добавляемой строки
+                                    strNum = GetPcbSpecNextNumInSection(Global.SpSections.Other);
+                                    pcbSpecSection = (int)Global.SpSections.Other;
+                                }
+                                else
+                                    if (b.Tag as string == "Материалы")
+                                    {
+                                        //Определяем номер добавляемой строки
+                                        strNum = GetPcbSpecNextNumInSection(Global.SpSections.Materials);
+                                        pcbSpecSection = (int)Global.SpSections.Materials;
+                                    }
+                                    else
+                                        if (b.Tag as string == "Комплекты")
+                                        {
+                                            //Определяем номер добавляемой строки
+                                            strNum = GetPcbSpecNextNumInSection(Global.SpSections.Compleсts);
+                                            pcbSpecSection = (int)Global.SpSections.Compleсts;
+                                        }
+                                        else
+                                        {
+                                            strNum = id.getStrNum((b.CommandParameter as PcbSpecificationItem).id);
+                                            pcbSpecSection = (b.CommandParameter as PcbSpecificationItem).spSection;
+                                        }
 
             int length = project.GetPcbSpecLength(pcbSpecTempSave.GetCurrent());
             List<PcbSpecificationItem> pcbSpecList = new List<PcbSpecificationItem>();
