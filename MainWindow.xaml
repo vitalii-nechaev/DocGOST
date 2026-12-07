@@ -92,7 +92,7 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <Button Grid.Column="0" Content="Altium Designer" Margin="10,5,10,5" Click="ImportPrjPcbfromAD_Click"/>
-                        <Button Grid.Column="1" Content="KiCad"  Margin="10,5,10,5" Click="ImportPrjPcbfromAD_Click"/>
+                        <Button Grid.Column="1" Content="KiCad"  Margin="10,5,10,5" Click="ImportPrjfromKiCad_Click"/>
                     </Grid>
                 </GroupBox>
                 <GroupBox Margin="5,10" Header="Свойства проекта" x:Name="projectOptionsGroupBox" IsEnabled="False">
