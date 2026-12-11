@@ -816,7 +816,7 @@ namespace DocGOST
                         }
                         catch
                         {
-                            MessageBox.Show("Файл схемы не найден. Видимо, проект KiCad не был сохранён. Далее последует экстренное завершение программы.", "Критическая ошибка!");
+                            MessageBox.Show("Файл схемы не найден. Видимо, проект Altium Designer не был сохранён. Далее последует экстренное завершение программы.", "Критическая ошибка!");
                         }
                         schFile = new FileStream(schPath, FileMode.Open, FileAccess.Read);
                         StreamReader schReader = new StreamReader(schFile, System.Text.Encoding.Default);
@@ -1710,7 +1710,8 @@ namespace DocGOST
                 }
                 else if (isReadingTextVariables == true)
                 {
-                    if (prjStr.Replace(" ", String.Empty) == "}") isReadingTextVariables = false;
+                    string temp = prjStr.Replace(" ", String.Empty);
+                    if (( temp == "}")| (temp == "},")) isReadingTextVariables = false;
                     else
                     {
                         prjStr = prjStr.Replace("\",", String.Empty);
