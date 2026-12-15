@@ -499,13 +499,13 @@ namespace DocGOST
             defaultPcbDocNumberPropName = propNameItem.valueString;
 
             if (propNameList.Contains(defaultPcbDocNumberPropName)) pcbNumberSelectionComboBox.SelectedIndex = propNameList.FindIndex(x => x == defaultPcbDocNumberPropName);
-            else prjNumberSelectionComboBox.SelectedIndex = 0;
+            else pcbNumberSelectionComboBox.SelectedIndex = 0;
 
             // Наименование платы:
             // Чтение наименования свойства с первой строкой наименования платы
             string defaultPcbNameStr1PropName = "PcbTitle";
 
-            string nameStr1 = "Наименование";
+            string nameStr1 = "Печатная плата";
 
             if (isAltiumProject)
             {

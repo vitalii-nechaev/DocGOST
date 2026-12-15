@@ -22,6 +22,7 @@ using SQLite;
 using System;
 using System.Collections.Generic;
 
+
 namespace DocGOST.Data
 {
     class ProjectDB
@@ -29,6 +30,7 @@ namespace DocGOST.Data
         SQLiteConnection db;
 
         Global id;
+
 
         #region Операции со всей базой данных проекта
 
