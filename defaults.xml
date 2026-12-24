@@ -1,0 +1,77 @@
+<Preferences>
+  <Option key="componentNameParameter" value="PartNumber" plural="" />
+  <Option key="prjNamePropName" value="=TitleStr1+' '+TitleStr2" plural="" />
+  <Option key="prjNamePropNameKiCad" value="=TitleStr1+' '+TitleStr2" plural="" />
+  <Option key="pcbNamePropName" value="PcbName" plural="" />
+  <Option key="pcbNamePropNameKiCad" value="PcbName" plural="" />
+  <Option key="pcbDocNumberPropName" value="PcbDocNumber" plural="" />
+  <Option key="pcbDocNumberPropNameKiCad" value="PcbDocNumber" plural="" />
+  <Option key="normInspectionPropName" value="NormInspection" plural="" />
+  <Option key="normInspectionPropNameKiCad" value="NormInspection" plural="" />
+  <Option key="outputFolder" value="PrjLoc/КД/DocNumber+' '+DocName" plural="" />
+  <Option key="outputFile" value="DocNumber+' '+DocType+' '+DocName" plural="" />
+  <Option key="drawGraf30" value="True" plural="" />
+  <Option key="prjDocNumberPropName" value="PrjDocNumber" plural="" />
+  <Option key="prjDocNumberPropNameKiCad" value="PrjDocNumber" plural="" />
+  <Option key="prjNameStr1PropName" value="TitleStr1" plural="" />
+  <Option key="prjNameStr1PropNameKiCad" value="TitleStr1" plural="" />
+  <Option key="prjNameStr2PropName" value="TitleStr2" plural="" />
+  <Option key="prjNameStr2PropNameKiCad" value="TitleStr2" plural="" />
+  <Option key="prjPcbNumberPropName" value="PcbDocNumber" plural="" />
+  <Option key="prjPcbNumberPropNameKiCad" value="PcbDocNumber" plural="" />
+  <Option key="pcbNameStr1PropName" value="PcbTitle" plural="" />
+  <Option key="pcbNameStr1PropNameKiCad" value="PcbTitle" plural="" />
+  <Option key="pcbNameStr2PropName" value="" plural="" />
+  <Option key="pcbNameStr2PropNameKiCad" value="" plural="" />
+  <Option key="drawnByPropName" value="DrawnBy" plural="" />
+  <Option key="drawnByPropNameKiCad" value="DrawnBy" plural="" />
+  <Option key="checkedByPropName" value="CheckedBy" plural="" />
+  <Option key="checkedByPropNameKiCad" value="CheckedBy" plural="" />
+  <Option key="dopPodpisantPropName" value="SoglasBy" plural="" />
+  <Option key="dopPodpisantPropNameKiCad" value="SoglasBy" plural="" />
+  <Option key="approvedByPropName" value="ApprovedBy" plural="" />
+  <Option key="approvedByPropNameKiCad" value="ApprovedBy" plural="" />
+  <Option key="companyPropName" value="CompanyName" plural="" />
+  <Option key="companyPropNameKiCad" value="CompanyName" plural="" />
+  <Option key="designatorPropNameKiCad" value="Reference" plural="" />
+  <Option key="namePropNameKiCad" value="PartNumber" plural="" />
+  <Option key="documPropNameKiCad" value="Manufacturer" plural="" />
+  <Option key="notePropNameKiCad" value="" plural="" />
+  <Option key="designatorPropName" value="Designator" plural="" />
+  <Option key="namePropName" value="Comment" plural="" />
+  <Option key="documPropName" value="Manufacturer" plural="" />
+  <Option key="notePropName" value="" plural="" />
+<Group key="C" value="Конденсатор" plural="Конденсаторы" />
+  <Group key="R" value="Резистор" plural="Резисторы" />
+  <Group key="DA" value="Микросхема" plural="Микросхемы" />
+  <Group key="D" value="Микросхема" plural="Микросхемы" />
+  <Group key="DD" value="Микросхема" plural="Микросхемы" />
+  <Group key="FU" value="Предохранитель" plural="Предохранители" />
+  <Group key="DS" value="Микросхема" plural="Микросхемы" />
+  <Group key="HL" value="Устройство индикации" plural="Устройства индикации" />
+  <Group key="S" value="Переключатель" plural="Переключатели" />
+  <Group key="SA" value="Переключатель" plural="Переключатели" />
+  <Group key="SB" value="Переключатель" plural="Переключатели" />
+  <Group key="T" value="Трансформатор" plural="Трансформаторы" />
+  <Group key="TV" value="Трансформатор" plural="Трансформаторы" />
+  <Group key="U" value="Оптопара" plural="Оптопары" />
+  <Group key="UZ" value="Генератор" plural="Генераторы" />
+  <Group key="VD" value="Диод" plural="Диоды" />
+  <Group key="VT" value="Транзистор" plural="Транзисторы" />
+  <Group key="W" value="Кабель" plural="Кабели" />
+  <Group key="WA" value="Антенна" plural="Антенны" />
+  <Group key="X" value="Соединитель" plural="Соединители" />
+  <Group key="XP" value="Соединитель" plural="Соединители" />
+  <Group key="XS" value="Соединитель" plural="Соединители" />
+  <Group key="XT" value="Соединитель" plural="Соединители" />
+  <Group key="XW" value="Соединитель" plural="Соединители" />
+  <Group key="Z" value="Фильтр" plural="Фильтры" />
+  <Group key="L" value="Дроссель" plural="Дроссели" />
+  <Group key="BQ" value="Резонатор" plural="Резонаторы" />
+  <Group key="WE" value="Ответвитель" plural="Ответвители" />
+  <Group key="WU" value="Аттенюатор" plural="Аттенюаторы" />
+  <Group key="VE" value="Оптопара" plural="Оптопары" />
+  <Group key="BK" value="Датчик" plural="Датчики" />
+  <Group key="JP" value="Перемычка" plural="Перемычки" />
+  <Group key="FB" value="Фильтр" plural="Фильтры" />
+</Preferences>
